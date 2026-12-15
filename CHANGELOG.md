@@ -18,3 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Playwright end-to-end tests with an axe WCAG 2.2 A/AA audit.
 - GitHub Actions CI on every pull request and push to `main`: install, lint,
   typecheck, unit tests, build and end-to-end tests ([guide](docs/ci.md)).
+- Legal files: MIT `LICENSE`, `CONTENT_LICENSE.md` (content all rights
+  reserved), `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1) and `CREDITS.md`.
+- Contribution guide (`CONTRIBUTING.md`), issue forms for bugs, features and
+  tasks, and a pull request template with the project rules as a checklist.
+- Claude Code project settings (`.claude/settings.json`): no AI attribution
+  lines, `.env*` files (except `.env.example`) unreadable and uneditable,
+  read-only git and gh commands allowed.
+- `a11y-portfolio` Claude skill: WCAG 2.2 AA design, audit, fix and evidence
+  for the 3D scene and its HTML equivalent, with a contrast checker script.
+- Architecture decision records in `docs/adr/`, starting with ADR 0001 on the
+  tech stack ([index](docs/adr/README.md)).
+- README with prerequisites, install, run and test instructions, the CI badge,
+  an "AI usage" section and the licences; `CLAUDE.md` with the commands,
+  layout and conventions for AI agents.
