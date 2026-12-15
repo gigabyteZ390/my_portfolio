@@ -64,7 +64,8 @@ pnpm test:e2e    # Playwright end-to-end tests with an axe accessibility audit
   installs the system libraries Chromium needs (it asks for `sudo`).
 - `pnpm test:e2e` builds the site and serves it on port 4173 by itself; that
   port must be free.
-- `pnpm format` formats every file with Prettier.
+- `pnpm format` formats every file with Prettier; `pnpm format:check` only
+  checks them, as CI does.
 - If your shell exports `NODE_ENV=development`, unset it for these commands
   (`env -u NODE_ENV pnpm build`): otherwise the build bundles the development
   version of React.

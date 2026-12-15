@@ -13,6 +13,7 @@ One job, on `ubuntu-latest`, stops at the first failing step:
 | Set up pnpm and Node.js | pnpm from `packageManager`, Node from `.node-version`, with the pnpm store cached |
 | Install                 | `pnpm install --frozen-lockfile`                                                  |
 | Lint                    | `pnpm lint`                                                                       |
+| Format                  | `pnpm format:check` (Prettier, no write)                                          |
 | Typecheck               | `pnpm typecheck`                                                                  |
 | Unit tests              | `pnpm test`                                                                       |
 | Build                   | `pnpm build`                                                                      |
@@ -30,12 +31,14 @@ request cancels the run still in progress for that pull request; runs on
 ## Reproduce locally
 
 Use the Node version from `.node-version` and the pnpm version from
-`packageManager` (for example with `corepack enable`), then run the same
-commands in the same order:
+`packageManager` (Node.js 26 no longer ships Corepack: see the README
+[Prerequisites](../README.md#prerequisites)), then run the same commands in
+the same order:
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm lint
+pnpm format:check
 pnpm typecheck
 pnpm test
 pnpm build
