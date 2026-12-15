@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Playwright end-to-end tests with an axe WCAG 2.2 A/AA audit.
 - GitHub Actions CI on every pull request and push to `main`: install, lint,
   typecheck, unit tests, build and end-to-end tests ([guide](docs/ci.md)).
+- `pnpm format:check` script, run by CI right after the lint, so unformatted
+  files fail the build.
 - Legal files: MIT `LICENSE`, `CONTENT_LICENSE.md` (content all rights
   reserved), `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1) and `CREDITS.md`.
 - Contribution guide (`CONTRIBUTING.md`), issue forms for bugs, features and

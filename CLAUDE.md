@@ -14,16 +14,17 @@ and English, with no 3D scene and no content.
 
 pnpm 12.29.0 (`packageManager`) and Node.js 26.15.0 (`.node-version`).
 
-| Command          | Runs                                                 |
-| ---------------- | ---------------------------------------------------- |
-| `pnpm dev`       | `vite`                                               |
-| `pnpm build`     | `vite build`                                         |
-| `pnpm preview`   | `vite preview`                                       |
-| `pnpm lint`      | `eslint .`                                           |
-| `pnpm format`    | `prettier --write .`                                 |
-| `pnpm typecheck` | `tsc --noEmit`                                       |
-| `pnpm test`      | `vitest run`                                         |
-| `pnpm test:e2e`  | `playwright test` (builds and previews on port 4173) |
+| Command             | Runs                                                 |
+| ------------------- | ---------------------------------------------------- |
+| `pnpm dev`          | `vite`                                               |
+| `pnpm build`        | `vite build`                                         |
+| `pnpm preview`      | `vite preview`                                       |
+| `pnpm lint`         | `eslint .`                                           |
+| `pnpm format`       | `prettier --write .`                                 |
+| `pnpm format:check` | `prettier --check .` (run by CI)                     |
+| `pnpm typecheck`    | `tsc --noEmit`                                       |
+| `pnpm test`         | `vitest run`                                         |
+| `pnpm test:e2e`     | `playwright test` (builds and previews on port 4173) |
 
 Run `pnpm exec playwright install chromium` once before `pnpm test:e2e`. If
 the shell exports `NODE_ENV=development`, run the checks with `env -u NODE_ENV`.
