@@ -27,24 +27,26 @@ for this stack are in [ADR 0001](docs/adr/0001-tech-stack.md).
   Or install pnpm directly: `npm install --global pnpm@12.29.0` (other ways
   in the [pnpm installation guide](https://pnpm.io/installation)).
 
-Check with `node --version` (`v26.15.0`) and, inside the repository,
-`pnpm --version` (`12.29.0`).
-
 ## Install
 
 ```sh
 git clone https://github.com/gigabyteZ390/my_portfolio.git
 cd my_portfolio
+node --version   # v26.15.0
+pnpm --version   # 12.29.0
 pnpm install
 ```
 
+With Corepack, the first `pnpm` command in the repository downloads pnpm
+12.29.0; in an interactive terminal Corepack may ask you to confirm.
+
 ## Run
 
-| Command        | What it does                                                          |
-| -------------- | --------------------------------------------------------------------- |
-| `pnpm dev`     | Starts the development server on <http://localhost:5173>.             |
-| `pnpm build`   | Builds the static site into `dist/`.                                  |
-| `pnpm preview` | Serves the built `dist/` on <http://localhost:4173> (build it first). |
+| Command        | What it does                                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`     | Starts the development server on <http://localhost:5173>, or the next free port (the terminal shows the URL). |
+| `pnpm build`   | Builds the static site into `dist/`.                                                                          |
+| `pnpm preview` | Serves the built `dist/` on <http://localhost:4173> (build it first).                                         |
 
 ## Check
 
