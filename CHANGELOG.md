@@ -39,3 +39,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ([docs/roadmap.md](docs/roadmap.md)) and a decision log
   ([docs/decisions.md](docs/decisions.md)), linked from `CLAUDE.md` with the
   working rules.
+- [ADR 0002](docs/adr/0002-animation-library.md) (proposed): the animation
+  library for the scene, comparing Motion, GSAP, maath and react-spring.
