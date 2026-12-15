@@ -5,8 +5,14 @@
 export interface Dictionary {
   /** Text of `document.title`. */
   pageTitle: string;
-  /** Main heading of the waiting page. */
+  /** Main heading of the page (visually hidden, read by screen readers). */
   heading: string;
-  /** Sentence telling the visitor the site is not ready yet. */
-  underConstruction: string;
+  /** Short description of the room shown in the 3D scene, for screen readers. */
+  sceneDescription: string;
+  /** Status announced while the 3D scene loads. */
+  sceneLoading: string;
+  /** Status announced once the 3D scene is shown. */
+  sceneReady: string;
+  /** Message shown when the 3D scene cannot be displayed (no WebGL). */
+  sceneUnavailable: string;
 }

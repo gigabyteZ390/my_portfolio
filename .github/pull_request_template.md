@@ -8,9 +8,9 @@ Closes #
 
 <!-- Commands run, and what you checked by hand. -->
 
-## Screenshots
+## How to check it
 
-<!-- Required for any visible change: Playwright screenshots of each affected state. Otherwise "n/a". -->
+<!-- Required for any visible change: the command to run and every state to check, with how to reach it (see CONTRIBUTING.md, "Visual check"). No screenshots. Otherwise "n/a". -->
 
 ## Checklist
 
@@ -38,7 +38,7 @@ Tick each line, or write "n/a" after it. See [CONTRIBUTING.md](../CONTRIBUTING.m
 
 ### Documentation
 
-- [ ] Screenshots added above for any visible change
+- [ ] "How to check it" filled in for any visible change
 - [ ] `CHANGELOG.md` entry for a notable change
 - [ ] Docs in `docs/` updated, and an ADR in `docs/adr/` for an architecture choice
 - [ ] "AI usage" section of the README updated if an AI tool contributed notably

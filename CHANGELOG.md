@@ -41,3 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   working rules.
 - [ADR 0002](docs/adr/0002-animation-library.md): GSAP is the animation
   library for the scene, compared with Motion, maath and react-spring.
+- The 3D studio replaces the waiting page: an empty white room with acoustic
+  slats and soft light, drawn with three.js, React Three Fiber and drei, loaded
+  in its own chunk after the HTML. The canvas is hidden from assistive
+  technologies; the HTML layer carries the page heading, a description of the
+  room, the loading status and a message when WebGL is unavailable, in French
+  and English.

@@ -7,16 +7,60 @@ found, why, and where it applies.
 
 ## 2026-12-15
 
+Mission 2 (scene skeleton, epic #21):
+
+- **No screenshots in pull requests; the owner checks visible changes in the
+  running app.** The pull request description gives the command and the
+  states to check ([CONTRIBUTING.md](../CONTRIBUTING.md#visual-check));
+  variants are switchable in the running app through a temporary URL
+  parameter. This replaces the
+  earlier rule (Playwright screenshots hosted on the `pr-assets` branch): the
+  owner prefers seeing the scene live, and the branch is no longer used.
+- **Studio look, chosen by the owner** among three variants (square tiles with
+  diffuse light, vertical slats with ceiling spots, foam wedges with a warm
+  side light): **vertical white slats** on the back and side walls, washed
+  from above by **two ceiling spots** near the back wall, with a soft
+  hemisphere fill. Colours in `src/scene/Studio.tsx`: walls `#f3f1ed`, slats
+  `#fbfaf8`, floor `#d9d4cc`, spots `#fff6ea`. No slats on the wall behind the
+  camera: the door goes there (mission 10).
+- **Only the back wall's slats cast shadows**: the side slats darkened the
+  back wall with large shadows that made no sense in a lit room.
+- **Neutral tone mapping** (`NeutralToneMapping`) instead of R3F's default
+  ACES, which turned the white walls grey.
+- **Texts of the HTML layer validated by the owner**: the page heading
+  (visually hidden), the room description for screen readers (it replaces
+  "Site under construction" and says the room is still empty), the loading and
+  loaded status, and the message shown without WebGL.
+- **One `role="status"` element** carries loading, loaded and "no WebGL". It is
+  visually hidden, except for the "no WebGL" message, which is shown.
+- **WebGL 2 is checked before the scene chunk loads** (three.js needs it); an
+  error boundary around the scene catches a later failure (chunk not loaded,
+  context refused). Either way the HTML layer stays and shows the message.
+- **WebGL works in headless Chromium without a flag**: Playwright's Chromium
+  renders through SwiftShader (software). The end-to-end tests check that a
+  WebGL 2 context exists, and simulate "no WebGL" by making
+  `canvas.getContext("webgl…")` return `null`.
+- **`@react-three/eslint-plugin` 0.1.2** works with ESLint 10, but its
+  `recommended` config is in the legacy format: its rules are registered by
+  hand in `eslint.config.js`. It depends on ESLint 8 itself (dev only, hence
+  the "deprecated" warnings at install). Version 1.0, in beta, supports ESLint
+  10: revisit when it is stable.
+- **Trap: R3F 9.8.2 requires `react` below 19.4** (peer dependency): a React
+  upgrade waits for R3F.
+- **Trap: three.js 0.187 removed `PCFSoftShadowMap`**: R3F's `shadows` (soft
+  by default) logs a warning, so the canvas uses `shadows="percentage"`. The
+  `THREE.Clock` deprecation warning in the console comes from R3F itself.
+- **The scene chunk is about 244 kB gzip** (924 kB minified), above Vite's
+  500 kB warning. The warning is left visible rather than the limit raised; the
+  main chunk stays small (70 kB gzip) and shows the HTML first.
+
+Mission 1 (repository foundations):
+
 - **`main` is protected.** A pull request and the CI check ("Lint, typecheck,
   test, build and e2e") are required, linear history, no force-push, no
   deletion, and the rules apply to admins too. No approving review is
   required: the owner merges their own pull requests, and GitHub does not let
   authors approve their own.
-- **Screenshots of pull requests live on the `pr-assets` branch**, never in a
-  code branch (they would reach `main` as orphan files). They are embedded in
-  the pull request description through their raw URL. The command line cannot
-  attach an image to a pull request, hence the branch. It can be emptied at any
-  time.
 - **Name shown on the site: "Raphaël"**, without the last name. The Code of
   Conduct contact is the address the owner gave for that use
   (`CODE_OF_CONDUCT.md`).
