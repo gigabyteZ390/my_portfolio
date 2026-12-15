@@ -1,0 +1,121 @@
+# Contributing
+
+This guide explains how a change gets into the project, from the idea to the
+merge. It applies to everyone: the maintainer, outside contributors and AI
+agents.
+
+## Contribution flow
+
+1. **One task, one issue.** Open an issue from one of the forms (bug, feature
+   or task) before writing code. An idea or a problem outside the issue you are
+   working on becomes a new issue, not extra code in your branch.
+2. **One issue, one branch**, created from an up-to-date `main` (see
+   [Branches](#branches)).
+3. **Small commits** in the Conventional Commits format (see
+   [Commits](#commits)).
+4. **One pull request** that follows the pull request template and contains
+   `Closes #N` (the issue number) in its description.
+5. **CI is green.** All checks pass before anyone reviews (see
+   [Checks](#checks)).
+6. **Review.** For a visible change, the review starts from the screenshots in
+   the pull request description, then moves on to the code.
+7. **Merge** by the maintainer only, once CI is green and the review is
+   approved (see [Merging](#merging)). The issue closes automatically.
+
+## Branches
+
+The strategy is deliberately simple (trunk-based):
+
+- `main` is the only long-lived branch. It is protected: nobody pushes to it
+  directly, every change lands through a pull request.
+- Every change goes through a short-lived branch named
+  `<type>/<issue-number>-<short-description>`, where the type is one of the
+  commit types below:
+
+| Prefix      | Use                                      | Example                      |
+| ----------- | ---------------------------------------- | ---------------------------- |
+| `feat/`     | New feature                              | `feat/12-record-crate`       |
+| `fix/`      | Bug fix                                  | `fix/27-focus-outline`       |
+| `docs/`     | Documentation only                       | `docs/8-contributing`        |
+| `test/`     | Tests only                               | `test/31-keyboard-nav`       |
+| `ci/`       | CI workflow                              | `ci/5-format-check`          |
+| `refactor/` | Restructuring without a behaviour change | `refactor/40-dictionary`     |
+| `chore/`    | Tooling, configuration, dependencies     | `chore/18-update-playwright` |
+
+Branches created by Ikarugo agents are named `ikarugo/<id>-<short-description>`;
+they follow the same rules otherwise.
+
+A branch lives only as long as its pull request. Delete it after the merge.
+
+## Commits
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
+
+```text
+<type>(<optional scope>): <imperative description>
+```
+
+Examples:
+
+```text
+feat(scene): pull a record out of the crate on hover
+fix(i18n): add the missing English label for the mute button
+docs(adr): record the tech stack decision
+ci: check Prettier formatting
+```
+
+Types: `feat`, `fix`, `docs`, `test`, `ci`, `refactor`, `chore`. A commit stays
+small and does one thing. Write commits, pull requests and issues in English.
+
+## Pull requests
+
+- **One topic per pull request.** If it grows beyond about **400 changed
+  lines** (lockfile and assets excluded), stop and ask whether to split it
+  before going further.
+- **Follow the template.** It holds the checklist of the project rules: tick
+  each line, or mark it "n/a".
+- **Screenshots for visible changes.** Any change visible on the site comes
+  with Playwright screenshots of the affected states in the description.
+- **Justify every new dependency** in the description: what it is for, and why
+  the existing code or a dependency already present is not enough.
+- **Document in the same pull request**: `docs/` for guides, a new ADR in
+  `docs/adr/` for an architecture choice, an entry in `CHANGELOG.md` for a
+  notable change, `CREDITS.md` for any external asset, and the "AI usage"
+  section of the README when an AI tool contributed notably.
+
+## Checks
+
+Every pull request runs the CI workflow: lint, typecheck, unit tests, build
+and end-to-end tests with an accessibility audit. See [`docs/ci.md`](docs/ci.md)
+for what runs and how to reproduce it locally. Run the same commands before
+opening the pull request, and `pnpm format` on the files you changed.
+
+If a check fails, **fix the cause**. Never disable a test, add a `skip` or a
+lint exception to get CI green. If the cause is out of the pull request's
+scope, say so in the pull request and open an issue.
+
+## Merging
+
+Only the maintainer merges, and only when CI is green and the review is
+approved.
+
+Pull requests are merged with **squash merge**: each one becomes a single
+commit on `main`, titled like the pull request followed by `(#N)`. That is why
+the pull request title also follows the Conventional Commits format. Then
+delete the branch.
+
+## Ikarugo tickets and GitHub issues
+
+The maintainer plans the work as Ikarugo tickets. Every ticket has a matching
+GitHub issue on this repository, so the work stays visible in public:
+
+- the issue has the same title as the ticket, and the ticket's notes as its
+  description;
+- the first line of the ticket's notes links back to the issue:
+
+  ```text
+  GitHub : #N <issue url>
+  ```
+
+- the pull request for the ticket contains `Closes #N`, so merging it closes
+  the issue.
