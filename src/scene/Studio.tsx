@@ -1,6 +1,8 @@
 import { ContactShadows } from "@react-three/drei";
 import { useMemo } from "react";
 import { Object3D } from "three";
+import { TABLE, Table } from "./Table";
+import { Turntable } from "./Turntable";
 
 /** Room size in metres. */
 const ROOM = { width: 6, depth: 8, height: 3 } as const;
@@ -34,6 +36,9 @@ const walls: Wall[] = [
     width: ROOM.depth,
   },
 ];
+
+/** Where the table stands: 0.8 m in front of the back wall. */
+const TABLE_Z = -ROOM.depth / 2 + 0.8;
 
 /** Evenly spaced positions along a length, centred, keeping a margin. */
 function spread(length: number, step: number, margin: number): number[] {
@@ -93,12 +98,13 @@ function WallWashers() {
         shadow-bias={-0.0004}
         shadow-normalBias={0.02}
         shadow-radius={6}
+        shadow-intensity={0.45}
       />
     </group>
   ));
 }
 
-/** The empty studio: floor, walls, ceiling, acoustic slats and the light. */
+/** The studio: floor, walls, ceiling, acoustic slats, light and furniture. */
 export function Studio() {
   return (
     <>
@@ -129,7 +135,13 @@ export function Studio() {
         </group>
       ))}
 
-      {/* Light contact shadows under the furniture to come. */}
+      {/* The table against the back wall, the turntable at its centre. */}
+      <group position-z={TABLE_Z}>
+        <Table />
+        <Turntable position-y={TABLE.height} />
+      </group>
+
+      {/* Light contact shadows under the furniture. */}
       <ContactShadows
         position-y={0.001}
         scale={[ROOM.width, ROOM.depth]}

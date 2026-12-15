@@ -4,7 +4,7 @@ export const fr = {
   pageTitle: "Raphaël — Portfolio",
   heading: "Raphaël",
   sceneDescription:
-    "Un studio d’enregistrement blanc, aux murs couverts de panneaux acoustiques. La pièce est encore vide : le site est en construction.",
+    "Un studio d’enregistrement blanc, aux murs couverts de panneaux acoustiques. Au fond, une platine vinyle est posée sur une table en bois. Le site est en construction.",
   sceneLoading: "Chargement du studio…",
   sceneReady: "Studio chargé.",
   sceneUnavailable:

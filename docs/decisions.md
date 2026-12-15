@@ -9,6 +9,23 @@ found, why, and where it applies.
 
 Mission 2 (scene skeleton, epic #21):
 
+- **Table and turntable (#25), variant chosen by the owner** among three
+  (walnut table and gloss black plinth; light oak and brushed silver; pale ash,
+  walnut plinth and cork mat): a **walnut table** (`#6b4a32`), a **gloss black
+  plinth**, an aluminium platter, a black felt mat and a chrome tone arm, in
+  plain colours (no texture). The table stands 0.8 m in front of the back wall,
+  the turntable at its centre.
+- **Metals are half metallic** (`metalness` 0.5): with no environment map to
+  reflect, a fully metallic surface renders black. An environment map can come
+  later if the look needs it.
+- **The ceiling spots' shadows are lightened** (`shadow-intensity` 0.45): at
+  full strength the table cast a hard shadow on the floor, against the soft
+  lighting decided for the room.
+- **The fixed camera now frames the table**; still provisional until the
+  arrival shot (#27) sets the final framing with the crate (#26).
+- **The scene description for screen readers is written without asking the
+  owner** (owner's request): it is kept in step with what the scene shows,
+  and only says what is there.
 - **No screenshots in pull requests; the owner checks visible changes in the
   running app.** The pull request description gives the command and the
   states to check ([CONTRIBUTING.md](../CONTRIBUTING.md#visual-check));

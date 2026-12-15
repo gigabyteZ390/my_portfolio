@@ -47,3 +47,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   technologies; the HTML layer carries the page heading, a description of the
   room, the loading status and a message when WebGL is unavailable, in French
   and English.
+- A walnut table at the back of the studio, with a turntable built from simple
+  shapes (plinth, platter, mat, spindle, tone arm and rest); the description
+  for screen readers mentions them.
