@@ -16,3 +16,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `pnpm typecheck` ([guide](docs/i18n.md)).
 - Quality scripts: ESLint, Prettier, `tsc` type check, Vitest unit tests and
   Playwright end-to-end tests with an axe WCAG 2.2 A/AA audit.
+- GitHub Actions CI on every pull request and push to `main`: install, lint,
+  typecheck, unit tests, build and end-to-end tests ([guide](docs/ci.md)).
