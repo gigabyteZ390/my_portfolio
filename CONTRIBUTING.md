@@ -19,8 +19,8 @@ agents.
    [Checks](#checks)).
 6. **Review.** For a visible change, the review starts from the screenshots in
    the pull request description, then moves on to the code.
-7. **Merge** by the maintainer only, once CI is green and the review is
-   approved (see [Merging](#merging)). The issue closes automatically.
+7. **Merge** by the maintainer only, once CI is green and the review is done
+   (see [Merging](#merging)). The issue closes automatically.
 
 ## Branches
 
@@ -75,7 +75,9 @@ small and does one thing. Write commits, pull requests and issues in English.
 - **Follow the template.** It holds the checklist of the project rules: tick
   each line, or mark it "n/a".
 - **Screenshots for visible changes.** Any change visible on the site comes
-  with Playwright screenshots of the affected states in the description.
+  with Playwright screenshots of the affected states in the description. Push
+  the images to the `pr-assets` branch, never to the code branch (they would
+  reach `main` as orphan files), and embed them through their raw URL.
 - **Justify every new dependency** in the description: what it is for, and why
   the existing code or a dependency already present is not enough.
 - **Document in the same pull request**: `docs/` for guides, a new ADR in
@@ -97,7 +99,10 @@ scope, say so in the pull request and open an issue.
 ## Merging
 
 Only the maintainer merges, and only when CI is green and the review is
-approved.
+done. GitHub enforces part of it on `main`: a pull request and the green CI
+check are required, for admins too, with a linear history and no force-push.
+No approving review is required, since GitHub does not let authors approve
+their own pull requests.
 
 Pull requests are merged with **squash merge**: each one becomes a single
 commit on `main`, titled like the pull request followed by `(#N)`. That is why
@@ -106,8 +111,10 @@ delete the branch.
 
 ## Ikarugo tickets and GitHub issues
 
-The maintainer plans the work as Ikarugo tickets. Every ticket has a matching
-GitHub issue on this repository, so the work stays visible in public:
+GitHub issues are the public record of the work. The maintainer may plan it
+with [Ikarugo](https://github.com/gabdao/ikarugo), whose agents work on
+`ikarugo/…` branches; in that case every Ikarugo ticket has a matching GitHub
+issue on this repository:
 
 - the issue has the same title as the ticket, and the ticket's notes as its
   description;
