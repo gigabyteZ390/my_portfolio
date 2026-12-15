@@ -109,9 +109,13 @@ the shell exports `NODE_ENV=development`, run the checks with `env -u NODE_ENV`.
   [CONTRIBUTING.md](CONTRIBUTING.md#branches) and its pull request contains
   `Closes #N`. `main` is protected: never push to it, and never merge a pull
   request: the owner merges.
-- **Screenshots** of every state a visible change touches go in the pull
-  request description, hosted on the `pr-assets` branch (never in a code
-  branch).
+- **No screenshots: the owner checks visible changes in the running app.**
+  The pull request description says how to run it and lists every state the
+  change touches, with how to reach each one
+  ([CONTRIBUTING.md](CONTRIBUTING.md#visual-check)). Ask the owner to check
+  them before they merge. Variants to choose from are made switchable in the
+  running app (a temporary URL parameter, removed before the pull request), and
+  the owner checks them there before the pull request is opened.
 - **Assets** (models, textures, sounds, fonts) only under a free, verifiable
   licence (CC0 preferred), listed in `CREDITS.md` in the same pull request.
 - **No tracker, analytics, cookie or third-party script** without the owner's

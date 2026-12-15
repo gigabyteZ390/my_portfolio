@@ -31,5 +31,6 @@ sound) are tried early. The order is revisited after each mission: see
   (about 400 changed lines at most), each linked to a GitHub issue. Steps run in
   parallel only when they touch different files.
 - A mission is planned with the owner before any code: goal, scope, definition
-  of done, and how each result is checked (tests, a run, screenshots).
+  of done, and how each result is checked (tests, the owner checking it in the
+  running app).
 - Leftovers become GitHub issues, not extra code.

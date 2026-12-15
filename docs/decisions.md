@@ -9,6 +9,13 @@ found, why, and where it applies.
 
 Mission 2 (scene skeleton, epic #21):
 
+- **No screenshots in pull requests; the owner checks visible changes in the
+  running app.** The pull request description gives the command and the
+  states to check ([CONTRIBUTING.md](../CONTRIBUTING.md#visual-check));
+  variants are switchable in the running app through a temporary URL
+  parameter. This replaces the
+  earlier rule (Playwright screenshots hosted on the `pr-assets` branch): the
+  owner prefers seeing the scene live, and the branch is no longer used.
 - **Studio look, chosen by the owner** among three variants (square tiles with
   diffuse light, vertical slats with ceiling spots, foam wedges with a warm
   side light): **vertical white slats** on the back and side walls, washed
@@ -54,11 +61,6 @@ Mission 1 (repository foundations):
   deletion, and the rules apply to admins too. No approving review is
   required: the owner merges their own pull requests, and GitHub does not let
   authors approve their own.
-- **Screenshots of pull requests live on the `pr-assets` branch**, never in a
-  code branch (they would reach `main` as orphan files). They are embedded in
-  the pull request description through their raw URL. The command line cannot
-  attach an image to a pull request, hence the branch. It can be emptied at any
-  time.
 - **Name shown on the site: "Raphaël"**, without the last name. The Code of
   Conduct contact is the address the owner gave for that use
   (`CODE_OF_CONDUCT.md`).

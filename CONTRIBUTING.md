@@ -17,8 +17,9 @@ agents.
    `Closes #N` (the issue number) in its description.
 5. **CI is green.** All checks pass before anyone reviews (see
    [Checks](#checks)).
-6. **Review.** For a visible change, the review starts from the screenshots in
-   the pull request description, then moves on to the code.
+6. **Review.** For a visible change, the review starts with the maintainer
+   checking it in the running app (see [Visual check](#visual-check)), then
+   moves on to the code.
 7. **Merge** by the maintainer only, once CI is green and the review is done
    (see [Merging](#merging)). The issue closes automatically.
 
@@ -74,16 +75,30 @@ small and does one thing. Write commits, pull requests and issues in English.
   before going further.
 - **Follow the template.** It holds the checklist of the project rules: tick
   each line, or mark it "n/a".
-- **Screenshots for visible changes.** Any change visible on the site comes
-  with Playwright screenshots of the affected states in the description. Push
-  the images to the `pr-assets` branch, never to the code branch (they would
-  reach `main` as orphan files), and embed them through their raw URL.
+- **Visual check for visible changes.** No screenshots: the description says
+  how to run the change and lists every state it touches, so the maintainer
+  checks them in the running app (see [Visual check](#visual-check)).
 - **Justify every new dependency** in the description: what it is for, and why
   the existing code or a dependency already present is not enough.
 - **Document in the same pull request**: `docs/` for guides, a new ADR in
   `docs/adr/` for an architecture choice, an entry in `CHANGELOG.md` for a
   notable change, `CREDITS.md` for any external asset, and the "AI usage"
   section of the README when an AI tool contributed notably.
+
+## Visual check
+
+A visible change is checked by the maintainer in the running app, not on
+screenshots. The pull request description gives the command (`pnpm dev`, or
+`pnpm build && pnpm preview` for the production build) and the list of states
+to look at. Common ways to reach a state:
+
+| State                | How to reach it                                                                                             |
+| -------------------- | ----------------------------------------------------------------------------------------------------------- |
+| French or English    | The browser language, or Chrome DevTools > Sensors > Location > Locale (then reload)                        |
+| Narrow portrait      | Chrome DevTools > device toolbar (Ctrl+Shift+M), for example 390 × 844                                      |
+| Reduced motion       | Chrome DevTools > Rendering > "Emulate CSS media feature prefers-reduced-motion: reduce", or the OS setting |
+| WebGL unavailable    | Firefox: `about:config`, set `webgl.disabled` to `true` (set it back afterwards)                            |
+| Variants (temporary) | The URL parameter given in the pull request, for example `?look=b`                                          |
 
 ## Checks
 
