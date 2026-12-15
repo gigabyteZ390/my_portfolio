@@ -101,7 +101,8 @@ the shell exports `NODE_ENV=development`, run the checks with `env -u NODE_ENV`.
   it becomes a GitHub issue, not extra code.
 - **Visible choices are proposed, not taken.** A colour, material, movement,
   duration, framing or displayed text that the task does not specify: ask the
-  owner.
+  owner. Exception: the description of the scene for screen readers is written
+  and kept up to date without asking.
 - **One topic per pull request**, about 400 changed lines at most (lockfile
   and assets excluded); beyond that, ask whether to split. Justify every new
   dependency in the pull request description.

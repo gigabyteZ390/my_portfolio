@@ -2,9 +2,12 @@ import { Canvas } from "@react-three/fiber";
 import { NeutralToneMapping } from "three";
 import { Studio } from "./Studio";
 
-/** Final framing of the arrival shot: the table at the back of the room. */
-const CAMERA_POSITION = [0, 1.6, 1.2] as const;
-const CAMERA_TARGET = [0, 1.0, -3] as const;
+/**
+ * Fixed camera on the table at the back of the room. Provisional: the final
+ * framing (turntable and crate) is set with the arrival shot (#27).
+ */
+const CAMERA_POSITION = [0, 1.45, -1.2] as const;
+const CAMERA_TARGET = [0, 0.8, -3.2] as const;
 
 interface SceneCanvasProps {
   /** Called once the WebGL renderer is created. */
