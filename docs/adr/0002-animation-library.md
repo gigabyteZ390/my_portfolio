@@ -171,57 +171,65 @@ differ slightly; the order of magnitude is what matters.
 
 ## Decision
 
-**Proposed: maath `easing.damp*`, used only through one camera and animation
-module of ours.** To be confirmed or changed by the owner before #27.
+**Proposed: GSAP 3 (`gsap` `^3.15.1`), used only through one animation module
+of ours.** All four options can produce the camera and object movements of the
+[vision](../vision.md#a-visit); the choice is about which ones are easiest to
+write, tune and check.
 
 Why it wins for this project:
 
-- **The movements are shots and states, not a film.** The vision describes a
-  guided camera that goes from one shot to the next and objects that move
-  between two positions (in the crate, out of it; arm up, arm down). Damping
-  towards the target of the current state expresses that directly, with the
-  state in Zustand and the motion in `useFrame`, as ADR 0001 asks.
-- **Interruption and reduced motion come for free**, and both are frequent: a
-  pointer leaving a record mid-slide, a visitor clicking during a camera move,
-  and every movement needing its cut.
-- **No new dependency weight and no second loop**: drei already brings it, and
-  it runs in R3F's frame.
+- **The visit is a series of scripted sequences.** Put a record on: the arm
+  drops, then the record spins, then the projector lights up, then the camera
+  moves to the wall. Timelines, labels and the position parameter express that
+  directly; with maath or react-spring the chaining is our code.
+- **Durations are explicit, in seconds.** Every visible duration is proposed to
+  the owner before it is kept (`CLAUDE.md`); "the arm drops in 0.8 s" maps to
+  one value in a timeline, where maath only has an approximate `smoothTime`.
+- **Reduced motion has one rule for every movement**: jump a timeline to its
+  end (`progress(1)`), which gives the final framing at once.
+- **Documented and maintained**: complete docs for timelines, `matchMedia`, the
+  ticker and React (`useGSAP`), regular 3.x releases.
 
-Its two weaknesses are real, and they decide when to revisit:
+What it costs, accepted with the owner:
 
-- **Choreography**: chaining is our code. If the turntable sequence (mission 6)
-  or the projection (mission 7) needs precise timings that become awkward to
-  write as steps, GSAP is the alternative for those sequences, in a new ADR.
-- **maath's future**: if the `easing` functions disappear from the maintained
-  package, the module below moves to `math` or to our own copy of the
-  functions used (a few dozen lines, MIT), without touching the scene.
+- **Proprietary licence**, free of charge for this use: the only non-MIT code
+  the site ships. Webflow may amend it; if it ever forbids this use, the
+  animation module is rewritten with Motion (MIT, with sequences), the closest
+  alternative.
+- **A second animation loop** next to R3F's (see Consequences).
+- **Interruption is our code**: kill the running tween, start a new one from
+  the current value.
+- **27.7 kB gzip** more in the scene chunk.
 
 ## Consequences
 
 - **Positive**
-  - No new package in the download beyond what is imported; MIT throughout.
-  - One loop (R3F's): no ordering question between two loops.
-  - Retargeting covers interruption without extra code.
+  - Sequences and their durations are written as data a reviewer can read and
+    the owner can tune.
+  - One rule for reduced motion: every timeline can be sent to its end.
 
 - **Negative, and how it is limited**
   - **The library is replaceable in one place.** Only the animation module
-    (planned as `src/scene/animation/`, created by #27) imports maath. Scene
-    components ask for a named shot or a target value and can know when it is
-    reached; they never call the library. Changing library means rewriting
-    that module only.
+    (planned as `src/scene/animation/`, created by #27) imports GSAP. Scene
+    components ask for a named shot or sequence and can know when it ends;
+    they never call GSAP. Changing library means rewriting that module only.
+  - **Two loops**: GSAP updates values on its own `requestAnimationFrame`,
+    R3F renders on its own. #27 drives GSAP from R3F's frame instead
+    (`gsap.ticker.remove(gsap.updateRoot)`, then `gsap.updateRoot(time)` in
+    `useFrame`, as documented in
+    [`updateRoot`](<https://gsap.com/docs/v3/GSAP/gsap.updateRoot()>)), so a
+    value and the frame that shows it never drift apart; if that proves
+    fragile, GSAP keeps its ticker and the module says why.
   - **Reduced motion is read in that module** (`matchMedia`), once, so every
     movement gets the same cut, and a test can force it.
-  - **No exact durations**: the arrival's "short pause" is a timer, and its
-    speed is tuned with `smoothTime`, shown to the owner on screenshots or a
-    recording.
-  - **Chaining is our code**: kept to a list of steps, not a general timeline
-    engine; if it grows, GSAP is reconsidered (see Decision).
-  - **maath is not separately maintained right now**: pinned through drei; the
-    module above makes a move to `math` or a local copy a one-place change.
+  - **Interruption**: the module kills the running tween of an object before
+    starting the next one, so a hover that ends mid-way turns back without a
+    jump. Checked on the record hover in mission 5.
+  - **Licence**: recorded here; checked again at each major upgrade.
+  - **GSAP 4 is in beta**: the range stays on `^3`; moving to 4 is a separate
+    change once it is released with its migration notes.
 
 - **Next**
-  - #27 adds `maath` as a direct dependency (same range as drei's, since pnpm
-    does not expose transitive packages) and creates the animation module with
-    the arrival shot and its reduced-motion cut.
-  - A new ADR if a later mission needs timelines (GSAP) or if maath has to be
-    replaced.
+  - #27 installs `gsap` and creates the animation module with the arrival shot
+    and its reduced-motion cut. Whether `@gsap/react` (`useGSAP`, cleanup on
+    unmount) is worth a dependency is decided there.
