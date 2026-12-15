@@ -10,7 +10,7 @@ build on a decision instead of reopening it.
 | No.                               | Title             | Status   | Date       |
 | --------------------------------- | ----------------- | -------- | ---------- |
 | [0001](0001-tech-stack.md)        | Tech stack        | Accepted | 2026-12-15 |
-| [0002](0002-animation-library.md) | Animation library | Proposed | 2026-12-15 |
+| [0002](0002-animation-library.md) | Animation library | Accepted | 2026-12-15 |
 
 ## Conventions
 

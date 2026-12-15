@@ -1,6 +1,6 @@
 # 0002. Animation library
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-15
 - Deciders: Raphaël (project owner)
 - Issue: #23
@@ -171,8 +171,8 @@ differ slightly; the order of magnitude is what matters.
 
 ## Decision
 
-**Proposed: GSAP 3 (`gsap` `^3.15.1`), used only through one animation module
-of ours.** All four options can produce the camera and object movements of the
+**GSAP 3 (`gsap` `^3.15.1`), used only through one animation module of
+ours.** All four options can produce the camera and object movements of the
 [vision](../vision.md#a-visit); the choice is about which ones are easiest to
 write, tune and check.
 
