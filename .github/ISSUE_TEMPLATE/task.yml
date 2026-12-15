@@ -1,0 +1,33 @@
+name: Task
+description: Tooling, configuration, CI, documentation or tests, with no visible change on the site.
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why this task is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: '"Blocked by #…" or "Blocks #…".'
