@@ -32,3 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README with prerequisites, install, run and test instructions, the CI badge,
   an "AI usage" section and the licences; `CLAUDE.md` with the commands,
   layout and conventions for AI agents.
+- Project memory for new contributors and AI sessions: the product vision
+  ([docs/vision.md](docs/vision.md)), the roadmap
+  ([docs/roadmap.md](docs/roadmap.md)) and a decision log
+  ([docs/decisions.md](docs/decisions.md)), linked from `CLAUDE.md` with the
+  working rules.

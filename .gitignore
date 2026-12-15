@@ -6,3 +6,6 @@ blob-report/
 playwright/.cache/
 .env*
 !.env.example
+
+# Personal, machine-local instructions for Claude Code
+CLAUDE.local.md
