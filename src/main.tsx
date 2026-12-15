@@ -5,7 +5,6 @@ import { dictionaries, pickLanguage } from "./i18n";
 
 const language = pickLanguage(navigator.language);
 const t = dictionaries[language];
-const ciProbe = "temporary lint error";
 
 document.documentElement.lang = language;
 document.title = t.pageTitle;
