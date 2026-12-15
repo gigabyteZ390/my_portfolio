@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { dictionaries, pickLanguage } from "./i18n";
+import "./index.css";
 
 const language = pickLanguage(navigator.language);
 const t = dictionaries[language];

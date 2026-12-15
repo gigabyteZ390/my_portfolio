@@ -3,5 +3,10 @@ import type { Dictionary } from "./dictionary";
 export const fr = {
   pageTitle: "Raphaël — Portfolio",
   heading: "Raphaël",
-  underConstruction: "Site en construction.",
+  sceneDescription:
+    "Un studio d’enregistrement blanc, aux murs couverts de panneaux acoustiques. La pièce est encore vide : le site est en construction.",
+  sceneLoading: "Chargement du studio…",
+  sceneReady: "Studio chargé.",
+  sceneUnavailable:
+    "Le studio en 3D ne peut pas s’afficher : WebGL n’est pas disponible dans ce navigateur.",
 } satisfies Dictionary;
